@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarka Levente | Portfolio</title>
+
+<style>
+    /* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= ROOT ================= */
+:root {
+    --bg-dark: #05070f;
+    --bg-glass: rgba(18, 25, 45, 0.85);
+    --accent: #00bfff;
+    --accent-soft: rgba(0,191,255,0.4);
+    --text-main: #e6ecff;
+    --text-muted: #aab4d4;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: radial-gradient(circle at top, #111936, #05070f);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Inter, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ================= BACKGROUND VIDEO ================= */
+.background-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.25;
+    z-index: -2;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* ================= HEADER ================= */
+header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 40px;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #00bfff, #7fdcff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ================= NAV ================= */
+nav ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 8px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-main);
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    background: rgba(0,191,255,0.15);
+    box-shadow: 0 0 15px var(--accent-soft);
+}
+
+/* ================= SECTION ================= */
+.section {
+    margin: 70px 0;
+    padding: 40px;
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.05),
+        rgba(0,0,0,0.6)
+    );
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+    animation: fadeUp 0.8s ease forwards;
+}
+
+.section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= ABOUT ================= */
+/* Rólam szekció flex */
+.about-flex-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap; /* reszponzív, kisebb képernyőn egymás alá kerül */
+}
+
+/* Szöveg */
+.about-text {
+    flex: 1 1 400px;
+    text-align: left;
+    line-height: 1.8;
+    color: var(--text-muted);
+}
+
+/* Kép */
+.about-image {
+    flex: 1 1 250px;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-icon {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent);
+    box-shadow: 0 10px 25px rgba(0,191,255,0.4);
+    transition: transform 0.3s ease;
+}
+
+.profile-icon:hover {
+    transform: scale(1.05);
+}
+
+/* Reszponzív kisebb képernyőn */
+@media (max-width: 768px) {
+    .about-flex-container {
+        flex-direction: column-reverse; /* kép felül, szöveg alul */
+        text-align: center;
+    }
+    .about-text {
+        text-align: center;
+    }
+}
+
+
+/* ================= PROJECT CARDS ================= */
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+}
+
+.card {
+    width: 340px;
+    min-height: 480px;
+    padding: 26px;
+    border-radius: 24px;
+    text-decoration: none;
+    color: var(--text-main);
+    background: linear-gradient(
+        160deg,
+        rgba(0,191,255,0.12),
+        rgba(0,0,0,0.85)
+    );
+    border: 1px solid rgba(0,191,255,0.25);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.45s ease;
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    flex-grow: 1;
+}
+
+.card .tech {
+    margin-top: 14px;
+    font-size: 13px;
+    color: #7fdcff;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(0,191,255,0.25),
+        transparent
+    );
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-14px) scale(1.05);
+    box-shadow: 0 35px 80px rgba(0,191,255,0.45);
+}
+
+/* ================= SKILLS ================= */
+.skill {
+    margin-bottom: 18px;
+}
+
+.skill-bar {
+    background: #0a0f25;
+    height: 14px;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00bfff, #7fdcff);
+    box-shadow: 0 0 12px rgba(0,191,255,0.7);
+    animation: loadSkill 1.8s ease forwards;
+}
+
+@keyframes loadSkill {
+    from { width: 0; }
+}
+
+/* ================= LINKS ================= */
+.link-list {
+    list-style: none;
+    text-align: center;
+}
+
+.link-list a {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 26px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #00bfff, #007bbf);
+    color: white;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0,191,255,0.4);
+    transition: 0.3s;
+}
+
+.link-list a:hover {
+    transform: translateY(-4px);
+}
+
+/* ================= CONTACT ================= */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    max-width: 500px;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+}
+
+.contact-form button {
+    margin-top: 10px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #00bfff, #007bbf);
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* ================= POPUP (CV) ================= */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 9999;
+}
+
+.popup.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.popup-content {
+    background-color: #333;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+    width: 80%;        /* megfelelő szélesség */
+    max-width: 600px;
+    transform: translateY(-50px);
+    transition: transform 0.5s ease;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.popup-img {
+    max-width: 77%;
+    border-radius: 20px;
+    margin-bottom: 24px; /* hely a gombnak */
+}
+
+
+.popup.show .popup-content {
+    transform: translateY(0);
+}
+
+.download-cv {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 25px;
+    background-color: #1e90ff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.download-cv:hover {
+    background-color: #007bbf;
+    transform: translateY(-2px);
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 26px;
+    color: red;
+    cursor: pointer;
+}
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 99999;
+}
+
+.popup.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    nav ul li {
+        display: block;
+    }
+
+    .card {
+        width: 95%;
+        min-height: auto;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+    <div class="popup" id="cvPopup">
+        <div class="popup-content">
+            <span class="close" onclick="closePopup()">×</span>
+            <img src="onelet.jpg" alt="CV" class="popup-img">
+            <p>Ez az önéletrajzom – kattints a gombra a letöltéshez.</p>
+            <!-- LETÖLTÉS gomb -->
+            <a href="onelet.jpg" download class="download-cv">Letöltés PDF</a>
+        </div>
+    </div>
+    
+    
+
+<video autoplay muted loop class="background-video">
+    <source src="wall.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+
+<header>
+    <h1>Sarka Levente</h1>
+    <nav>
+        <ul>
+            <li><a href="#about">Rólam</a></li>
+            <li><a href="#works">Munkáim</a></li>
+            <li><a href="#skills">Skillek</a></li>
+            <li><a href="#links">Linkek</a></li>
+            <li><a href="#contact">Kapcsolat</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="about" class="section">
+    <h2><strong>Rólam</strong></h2>
+    <div class="about-flex-container">
+        <!-- Bal oldal: szöveg -->
+        <div class="about-text">
+            <p>
+                Üdvözöllek az oldalamon! Ez az oldal a 2024/2025-ös tanév során elért legjobb munkáimat mutatja be.  
+                Az itt bemutatott projektek nemcsak az elmúlt időszak eredményeit tükrözik, hanem egy lépést is jelentenek álmaim felé,  
+                hogy webprogramozóvá és webdesigneré váljak. Fedezd fel, mit alkottam, és tarts velem ezen az izgalmas úton,  
+                ahol a kreativitás és a technológia találkozik!
+            </p>
+        </div>
+        <!-- Jobb oldal: kép -->
+        <div class="about-image">
+            <img src="envolnek.jpeg" alt="Sarka Levente" class="profile-icon">
+        </div>
+    </div>
+</section>
+
+<section id="works" class="section">
+    <h2>Munkáim</h2>
+    <div class="card-container">
+
+        <a href="https://shirelix.github.io/Quit4You-THEGAME/" target="_blank" class="card">
+            <img src="1.png" alt="Quiz4You">
+            <h3>Quiz4You – Kvíz játék</h3>
+            <p>
+                Interaktív kvíz játék, amelyben a felhasználók tesztelhetik tudásukat.  
+                Részletes pontozás, vizuális visszajelzések, élet rendszerekkel.  
+                Projektben közreműködtem frontend fejlesztőként és logika kialakításában.
+            </p>
+            <div class="tech">HTML • CSS • JavaScript</div>
+        </a>
+
+        <a href="https://sites.google.com/view/dogi-rtkel-app/f%C5%91oldal" target="_blank" class="card">
+            <img src="5.png" alt="DEA">
+            <h3>DEA – Oktatási Értékelő</h3>
+            <p>
+                Tanulói adatok és értékelések kezelése egyszerű felületen.  
+                A pedagógusok számára intuitív dashboardot készítettem.  
+                Nagyon HR-barát projekt: könnyen bemutatható készségek és logika.
+            </p>
+            <div class="tech">HTML • CSS • JS • UX Design</div>
+        </a>
+
+        <a href="https://shirelix.github.io/elegedettsegi/" target="_blank" class="card">
+            <img src="3.png" alt="KIFÜ kérdőív">
+            <h3>KIFÜ Elégedettségi Kérdőív</h3>
+            <p>
+                Felhasználóbarát kérdőív a KIFÜ számára, teljesen reszponzív.  
+                Folyamatok és adatgyűjtés automatizálva, modern design.  
+                Egyszerűen értékelhető eredmények, HR szempontból kiemelkedő.
+            </p>
+            <div class="tech">HTML • CSS • UX • Google Forms API</div>
+        </a>
+
+        <a href="https://shirelix.github.io/ChatBot/" target="_blank" class="card">
+            <img src="4.png" alt="LevChat">
+            <h3>LevChat – Chatbot</h3>
+            <p>
+                Saját fejlesztésű JavaScript alapú kommunikációs bot.  
+                Alap logika, válaszok kezelése, felhasználói interakció.  
+                HR szempontból megmutatja a programozói logikát és kreativitást.
+            </p>
+            <div class="tech">JavaScript • Algoritmus • UX</div>
+        </a>
+
+        <a href="https://shirelix.github.io/TicTacToe/" target="_blank" class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsyVJAgOeOWXCXubmhROmG4XI5tyhvW-wKXQ&s" alt="Portfolio v2">
+            <h3>Tic-Tac-Toe</h3>
+            <p>
+                Egy egyszerű X - O Játék két személyre. Unalom elűzésre tökéletes, de csak JÁTÉK!
+            </p>
+            <div class="tech">HTML • CSS • JS • UI/UX Design</div>
+        </a>
+
+        <a href="https://sites.google.com/view/troger/f%C5%91oldal" target="_blank" class="card">
+            <img src="https://images.twinkl.co.uk/tw1n/image/private/t_630_eco/image_repo/94/35/hu-l-1662378465-nyomtathato-diszes-orarend_ver_1.jpg" alt="Mini Game">
+            <h3>Suli órarend</h3>
+            <p>
+                Egy átlátható, kezelhető órarend felület ahol kereséssel és találattal megkönnyebbített eligazodást tudunk elérni.
+            </p>
+            <div class="tech">JavaScript • Game Logic • Animáció</div>
+        </a>
+
+        <a href="https://shirelix.github.io/TKAHENRMKAEJML/" target="_blank" class="card">
+            <img src="https://as1.ftcdn.net/v2/jpg/00/68/80/92/1000_F_68809209_VkwMiSBp2GMEio02vkXx7d0C99Ltdb7z.jpg" alt="React Dashboard">
+            <h3>Híresség kitaláló</h3>
+            <p>
+           Egy rossz minőségű kép alapján kell tippelni ki is látható azon a képen, minden egyes tipp után ez a kép egyre jobb minőségben jelenik meg. Vajon neked sikerül mindegyik hírességet elsőre kitalálni?
+            </p>
+            <div class="tech">React • JavaScript • Chart.js • UX</div>
+        </a>
+
+        <a href="https://sites.google.com/view/iktprojektsl/f%C5%91oldal" target="_blank" class="card">
+            <img src="https://www.udacity.com/blog/wp-content/uploads/2020/06/HTML_Blog-scaled.jpeg" alt="API Project">
+            <h3>IKT SITE - Sarka Levente</h3>
+            <p>
+                Az összes publikált munkám, évfolyamokra bontva és besolorva.
+            </p>
+            <div class="tech">JavaScript • API • JSON • Data Handling</div>
+        </a>
+
+    </div>
+</section>
+
+<section id="skills" class="section">
+    <h2>Skillek</h2>
+    <div class="skill"><p>HTML</p><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+    <div class="skill"><p>CSS</p><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    <div class="skill"><p>JavaScript</p><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+    <div class="skill"><p>Python</p><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+    <div class="skill"><p>C#</p><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+
+</section>
+
+<section id="links" class="section">
+    <h2>Linkek</h2>
+    <ul class="link-list">
+        <li><a href="https://github.com/ShireLix">GitHub</a></li>
+        <li><a href="https://sites.google.com/view/iktprojektsl/">IKT Projektmunka 2. </a></li>
+    </ul>
+</section>
+
+<section id="contact" class="section">
+    <h2>Kapcsolat</h2>
+    <form class="contact-form">
+        <input type="text" placeholder="Név">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Üzenet"></textarea>
+        <button>Küldés</button>
+    </form>
+</section>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+        document.getElementById("cvPopup").classList.add("show");
+    }, 500);
+});
+
+function closePopup() {
+    document.getElementById("cvPopup").classList.remove("show");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+        document.getElementById("cvPopup").classList.add("show");
+    }, 500);
+});
+
+
+</script>
+
+<div class="popup" id="cvPopup">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup()">×</span>
+        <img src="cv.png" alt="CV" class="popup-img">
+        <p>Ez az önéletrajzom – kattints a gombra a letöltéshez.</p>
+        <a href="cv.pdf" download class="download-cv">Letöltés PDF</a>
+    </div>
+</div>
+
+
+<footer>
+    © 2025 Sarka Levente
+</footer>
+
+</div>
+</body>
+</html>
